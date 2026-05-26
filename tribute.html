@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tribute — Moments That Matter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --dark: #0d0b08;
+    --dark2: #1a1710;
+    --dark3: #252219;
+    --cream: #f5efe0;
+    --text: #e8dfc8;
+    --muted: #8a7e65;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .star-row {
+    display: flex; justify-content: center; gap: 6px;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .star-row span {
+    color: var(--gold);
+    font-size: 18px;
+    animation: pulse 2s infinite;
+  }
+
+  .star-row span:nth-child(2) { animation-delay: 0.2s; }
+  .star-row span:nth-child(3) { animation-delay: 0.4s; }
+  .star-row span:nth-child(4) { animation-delay: 0.6s; }
+  .star-row span:nth-child(5) { animation-delay: 0.8s; }
+
+  /* VIDEO PLAYER SECTION */
+  .player-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .now-playing-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .video-wrapper {
+    position: relative;
+    background: var(--dark2);
+    border: 1px solid #2e2a20;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,168,76,0.1);
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .video-wrapper video {
+    width: 100%;
+    display: block;
+    max-height: 520px;
+    object-fit: contain;
+    background: #000;
+  }
+
+  /* Gold line at top of player */
+  .video-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    z-index: 2;
+  }
+
+  /* Praise box below video */
+  .praise-box {
+    background: var(--dark2);
+    border: 1px solid #2e2a20;
+    border-top: none;
+    padding: 32px 36px;
+    position: relative;
+  }
+
+  .praise-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .praise-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .praise-text {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .praise-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-top: 14px;
+    padding-left: 16px;
+    border-left: 2px solid var(--gold);
+    line-height: 1.6;
+  }
+
+  .video-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #2e2a20;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .video-number {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .video-date {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* PLAYLIST */
+  .playlist-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .playlist-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .playlist-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .playlist-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #2e2a20, transparent);
+  }
+
+  .playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    background: var(--dark2);
+    border: 1px solid #2e2a20;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .playlist-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+
+  .playlist-item:hover { background: #1e1c14; }
+  .playlist-item:hover::before { transform: scaleY(1); }
+
+  .playlist-item.active {
+    background: #1e1c14;
+    border-color: #3e3820;
+  }
+
+  .playlist-item.active::before { transform: scaleY(1); }
+
+  .playlist-num {
+    font-size: 13px;
+    color: var(--muted);
+    min-width: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .playlist-item.active .playlist-num {
+    color: var(--gold);
+  }
+
+  .playlist-play-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #3e3820;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .playlist-item.active .playlist-play-icon,
+  .playlist-item:hover .playlist-play-icon {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  .playlist-play-icon svg {
+    width: 12px; height: 12px;
+    fill: var(--muted);
+    margin-left: 2px;
+    transition: fill 0.3s;
+  }
+
+  .playlist-item.active .playlist-play-icon svg,
+  .playlist-item:hover .playlist-play-icon svg {
+    fill: var(--gold);
+  }
+
+  .playlist-info { flex: 1; }
+
+  .playlist-title {
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .playlist-item.active .playlist-title { color: var(--gold-light); }
+
+  .playlist-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .playlist-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 3px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid #2e2a20;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .footer-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .footer-gold {
+    display: block;
+    font-size: 22px;
+    color: var(--gold);
+    margin-top: 8px;
+    letter-spacing: 6px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  .fade-in {
+    animation: fadeUp 0.5s forwards;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .praise-box { padding: 22px 20px; }
+    .playlist-item { padding: 14px 16px; gap: 12px; }
+    .playlist-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-label">✦ A Special Tribute ✦</p>
+  <h1 class="hero-title">Celebrating<br><span>Someone Extraordinary</span></h1>
+  <p class="hero-sub">A collection of precious moments that capture the heart, spirit, and brilliance of someone truly special.</p>
+  <div class="star-row">
+    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+  </div>
+</header>
+
+<!-- MAIN PLAYER -->
+<section class="player-section">
+  <p class="now-playing-label">▶ Now Playing</p>
+  <div class="video-wrapper">
+    <video id="mainVideo" controls autoplay>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Praise content -->
+  <div class="praise-box" id="praiseBox">
+    <span class="praise-icon" id="praiseIcon">🌟</span>
+    <h2 class="praise-title" id="praiseTitle">A True Gem</h2>
+    <p class="praise-text" id="praiseText">Loading...</p>
+    <p class="praise-quote" id="praiseQuote">"..."</p>
+    <div class="video-meta">
+      <span class="video-number" id="videoNumber">Video 1 of 5</span>
+      <span class="video-date" id="videoDate"></span>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYLIST -->
+<section class="playlist-section">
+  <div class="playlist-header">
+    <h2>All Moments</h2>
+    <div class="playlist-line"></div>
+  </div>
+  <div class="playlist" id="playlist"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-text">Every frame is a testament to your greatness</p>
+  <span class="footer-gold">✦ ✦ ✦</span>
+</footer>
+
+<script>
+const videos = [
+  {
+    src: "video1.mp4",
+    title: "The Heart of Gold",
+    desc: "May 13 · A moment of pure magic",
+    date: "May 13, 2026",
+    tag: "Iconic",
+    icon: "🌟",
+    praiseTitle: "A Heart That Shines Like Gold",
+    praiseText: "This moment captures something rare — a person whose very presence uplifts everyone around them. There is a warmth in every gesture, a kindness in every glance, and a strength that quietly moves mountains. Watching this, it is impossible not to feel grateful for having someone like this in the world.",
+    quote: "\"The world is a better place simply because you are in it.\""
+  },
+  {
+    src: "video2.mp4",
+    title: "Pure Brilliance",
+    desc: "May 17 · Effortless & inspiring",
+    date: "May 17, 2026",
+    tag: "Inspiring",
+    icon: "💫",
+    praiseTitle: "Effortless Brilliance",
+    praiseText: "What strikes you most here is the effortlessness — the way talent and grace combine so naturally. This is someone who doesn't just do things well; they do them beautifully. Every detail, every moment shows a person who puts their whole heart into everything they touch.",
+    quote: "\"Talent is given, but dedication is chosen — and you choose it every single day.\""
+  },
+  {
+    src: "video3.mp4",
+    title: "Joyful Spirit",
+    desc: "May 26 · That smile says it all",
+    date: "May 26, 2026",
+    tag: "Radiant",
+    icon: "✨",
+    praiseTitle: "A Spirit That Lights Up Every Room",
+    praiseText: "There are people who bring sunlight wherever they go — and this video is proof. That laugh, that energy, that pure joy is absolutely contagious. Being around this person means being around light. It is no wonder that everyone who meets them leaves feeling better than before.",
+    quote: "\"Your joy is a gift that you give to the world without even knowing it.\""
+  },
+  {
+    src: "video4.mp4",
+    title: "Quiet Strength",
+    desc: "May 26 · Steady and unshakeable",
+    date: "May 26, 2026",
+    tag: "Strong",
+    icon: "🔥",
+    praiseTitle: "The Strength Behind the Smile",
+    praiseText: "Beyond the warmth and the joy lies a quiet, unshakeable strength. This is someone who faces challenges without complaining, who carries responsibility with grace, and who never lets the weight of the world show on their shoulders. That kind of strength is the rarest and most admirable of all.",
+    quote: "\"True strength isn't loud — it lives in the steady, quiet choices you make every day.\""
+  },
+  {
+    src: "video5.mp4",
+    title: "The Full Picture",
+    desc: "May 26 · Everything, beautifully",
+    date: "May 26, 2026",
+    tag: "Special",
+    icon: "👑",
+    praiseTitle: "One of a Kind — Truly",
+    praiseText: "This final moment brings it all together. The laughter, the love, the light — this is a person who defies easy description because they are simply so much. Kind, strong, funny, wise, warm — all at once, all the time. We are lucky. Genuinely and deeply lucky to know you.",
+    quote: "\"There is no one else like you. There never will be. That is your greatest gift to all of us.\""
+  }
+];
+
+let currentIndex = 0;
+const mainVideo = document.getElementById('mainVideo');
+const playlist = document.getElementById('playlist');
+
+function buildPlaylist() {
+  videos.forEach((v, i) => {
+    const item = document.createElement('div');
+    item.className = 'playlist-item' + (i === 0 ? ' active' : '');
+    item.innerHTML = `
+      <span class="playlist-num">${String(i+1).padStart(2,'0')}</span>
+      <div class="playlist-play-icon">
+        <svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>
+      </div>
+      <div class="playlist-info">
+        <div class="playlist-title">${v.title}</div>
+        <div class="playlist-desc">${v.desc}</div>
+      </div>
+      <span class="playlist-tag">${v.tag}</span>
+    `;
+    item.addEventListener('click', () => playVideo(i));
+    playlist.appendChild(item);
+  });
+}
+
+function updatePraise(i) {
+  const v = videos[i];
+  const box = document.getElementById('praiseBox');
+  box.style.opacity = '0';
+  box.style.transition = 'opacity 0.3s';
+  setTimeout(() => {
+    document.getElementById('praiseIcon').textContent = v.icon;
+    document.getElementById('praiseTitle').textContent = v.praiseTitle;
+    document.getElementById('praiseText').textContent = v.praiseText;
+    document.getElementById('praiseQuote').textContent = v.quote;
+    document.getElementById('videoNumber').textContent = `Video ${i+1} of ${videos.length}`;
+    document.getElementById('videoDate').textContent = v.date;
+    box.style.opacity = '1';
+  }, 300);
+}
+
+function playVideo(i) {
+  currentIndex = i;
+  const v = videos[i];
+
+  // Update video source
+  mainVideo.src = v.src;
+  mainVideo.load();
+  mainVideo.play().catch(() => {});
+
+  // Update playlist highlight
+  document.querySelectorAll('.playlist-item').forEach((el, idx) => {
+    el.classList.toggle('active', idx === i);
+  });
+
+  // Update praise
+  updatePraise(i);
+
+  // Scroll to player
+  document.querySelector('.player-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Auto-play next
+mainVideo.addEventListener('ended', () => {
+  const next = (currentIndex + 1) % videos.length;
+  playVideo(next);
+});
+
+buildPlaylist();
+updatePraise(0);
+</script>
+</body>
+</html>
